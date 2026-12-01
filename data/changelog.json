@@ -3306,5 +3306,10 @@
 		"ver": "1.221.9",
 		"date": "2026-11-23",
 		"txt": "- Fixed Adventure/Book pages navigating to wrong search result in full-text mode\n- (Brew) Added support for non-standard creature lair types\n- (Fixed typos/added tags)"
+	},
+	{
+		"ver": "1.221.10",
+		"date": "2026-12-01",
+		"txt": "- Improved performance of initial list-page renders (most notably on the Bestiary and Spells pages)\n- Fixed use of \"password\" fields, to avoid confusing password management extensions\n- Fixed various mobile-specific page-sizing issues _[hopefully]_\n- (Brew) Expanded Creature Text Converter tagging coverage\n- (Fixed typos/added tags)"
 	}
 ]

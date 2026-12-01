@@ -207,8 +207,8 @@ Parser.numberToVulgar = function (number, {isFallbackOnFractional = true} = {}) 
 };
 
 Parser.vulgarToNumber = function (str) {
-	const [, leading = "0", vulgar = ""] = /^(\d+)?([⅛¼⅜½⅝¾⅞⅓⅔⅙⅚])?$/.exec(str) || [];
-	let out = Number(leading);
+	const {numLeadingRaw = "0", vulgar = ""} = Parser._RE_VULGAR_TO_NUMBER.exec(str)?.groups ?? {};
+	let out = Number(numLeadingRaw);
 	switch (vulgar) {
 		case "⅛": out += 0.125; break;
 		case "¼": out += 0.25; break;
@@ -226,6 +226,8 @@ Parser.vulgarToNumber = function (str) {
 	}
 	return out;
 };
+Parser.VULGAR_GLYPHS = "⅛¼⅜½⅝¾⅞⅓⅔⅙⅚";
+Parser._RE_VULGAR_TO_NUMBER = new RegExp(`^(?<numLeadingRaw>\\d+)?(?<vulgar>[${Parser.VULGAR_GLYPHS}])?$`);
 
 Parser.numberToSuperscript = function (number) {
 	return `${number}`.split("").map(c => isNaN(c) ? c : Parser._NUMBERS_SUPERSCRIPT[Number(c)]).join("");
@@ -295,7 +297,7 @@ Parser.getSpeedString = (ent, {isMetric = false, isSkipZeroWalk = false, isLongF
 	styleHint ||= VetoolsConfig.get("styleSwitcher", "style");
 
 	const unit = isMetric
-		? Parser.metric.getMetricUnit({originalUnit: "ft.", isShortForm: !isLongForm})
+		? Parser.quantity.getMetricUnit({originalUnit: "ft.", isShortForm: !isLongForm})
 		: isLongForm ? "feet" : "ft.";
 	if (typeof ent.speed === "object") {
 		const stack = [];
@@ -313,7 +315,7 @@ Parser.getSpeedString = (ent, {isMetric = false, isSkipZeroWalk = false, isLongF
 		return stack.join(joiner) + (ent.speed.note ? ` ${ent.speed.note}` : "");
 	}
 
-	return (isMetric ? Parser.metric.getMetricNumber({originalValue: ent.speed, originalUnit: Parser.UNT_FEET}) : ent.speed)
+	return (isMetric ? Parser.quantity.getMetricNumber({originalValue: ent.speed, originalUnit: Parser.UNT_FEET}) : ent.speed)
 		+ (ent.speed === "Varies" ? "" : ` ${unit} `);
 };
 Parser._getSpeedString_addSpeedMode = ({ent, prop, stack, isMetric, isSkipZeroWalk, unit, styleHint}) => {
@@ -334,7 +336,7 @@ Parser._getSpeedString_getVal = ({prop, speed, isMetric}) => {
 		? 0
 		: speed.number != null ? speed.number : speed;
 
-	return isMetric ? Parser.metric.getMetricNumber({originalValue: num, originalUnit: Parser.UNT_FEET}) : num;
+	return isMetric ? Parser.quantity.getMetricNumber({originalValue: num, originalUnit: Parser.UNT_FEET}) : num;
 };
 Parser._getSpeedString_getCondition = ({speed}) => speed.condition ? ` ${Renderer.get().render(speed.condition)}` : "";
 Parser._getSpeedString_getSpeedName = ({prop, styleHint}) => prop === "walk" ? "" : `${prop[styleHint === "classic" ? "toString" : "toTitleCase"]()} `;
@@ -827,7 +829,7 @@ Parser.getCurrencyAndMultiplier = function (value, currencyConversionId) {
 		if (Number.isInteger(value * conversionTable[i].mult)) return conversionTable[i];
 	}
 
-	return conversionTable.last();
+	return conversionTable.at(-1);
 };
 
 Parser.COIN_ABVS = ["cp", "sp", "ep", "gp", "pp"];
@@ -3984,6 +3986,8 @@ Parser.SOURCES_COMEDY = new Set([
 	Parser.SRC_LRDT,
 ]);
 
+Parser.SOURCES_UNIVERSES_BEYOND = new Set([]);
+
 // Any opinionated set of sources that are "other settings"
 Parser.SOURCES_NON_FR = new Set([
 	Parser.SRC_GGR,
@@ -4017,6 +4021,8 @@ Parser.SOURCES_NON_FR = new Set([
 	Parser.SRC_MCV4EC,
 	Parser.SRC_LK,
 	Parser.SRC_LRDT,
+
+	...Parser.SOURCES_UNIVERSES_BEYOND,
 ]);
 
 Parser.SOURCES_UNIVERSES_BEYOND = new Set([
@@ -4278,8 +4284,8 @@ Parser.NUMBERS_ONES = ["", "one", "two", "three", "four", "five", "six", "seven"
 Parser.NUMBERS_TENS = ["", "", "twenty", "thirty", "forty", "fifty", "sixty", "seventy", "eighty", "ninety"];
 Parser.NUMBERS_TEENS = ["ten", "eleven", "twelve", "thirteen", "fourteen", "fifteen", "sixteen", "seventeen", "eighteen", "nineteen"];
 
-// region Metric conversion
-Parser.metric = class {
+// region Quantity conversion
+Parser.quantity = class {
 	// See MPMB's breakdown: https://old.reddit.com/r/dndnext/comments/6gkuec
 	static MILES_TO_KILOMETRES = 1.6;
 	static FEET_TO_METRES = 0.3; // 5 ft = 1.5 m
@@ -4302,12 +4308,12 @@ Parser.metric = class {
 
 		let out = null;
 		switch (Parser.getNormalizedUnit(originalUnit)) {
-			case Parser.UNT_INCHES: out = originalValue * Parser.metric.INCHES_TO_CENTIMETERS; break;
-			case Parser.UNT_FEET: out = originalValue * Parser.metric.FEET_TO_METRES; break;
-			case Parser.UNT_YARDS: out = originalValue * Parser.metric.YARDS_TO_METRES; break;
-			case Parser.UNT_MILES: out = originalValue * Parser.metric.MILES_TO_KILOMETRES; break;
-			case Parser.UNT_LBS: out = originalValue * Parser.metric.POUNDS_TO_KILOGRAMS; break;
-			case Parser.UNT_CUBIC_FEET: out = originalValue * Parser.metric.CUBIC_FEET_TO_LITRES; break;
+			case Parser.UNT_INCHES: out = originalValue * this.INCHES_TO_CENTIMETERS; break;
+			case Parser.UNT_FEET: out = originalValue * this.FEET_TO_METRES; break;
+			case Parser.UNT_YARDS: out = originalValue * this.YARDS_TO_METRES; break;
+			case Parser.UNT_MILES: out = originalValue * this.MILES_TO_KILOMETRES; break;
+			case Parser.UNT_LBS: out = originalValue * this.POUNDS_TO_KILOGRAMS; break;
+			case Parser.UNT_CUBIC_FEET: out = originalValue * this.CUBIC_FEET_TO_LITRES; break;
 			default: return originalValue;
 		}
 		if (toFixed != null) return NumberUtil.toFixedNumber(out, toFixed);
@@ -4339,8 +4345,8 @@ Parser.metric = class {
 	}
 };
 // endregion
-// region Map grids
 
+// region Map grids
 Parser.MAP_GRID_TYPE_TO_FULL = {};
 Parser.MAP_GRID_TYPE_TO_FULL["none"] = "None";
 Parser.MAP_GRID_TYPE_TO_FULL["square"] = "Square";

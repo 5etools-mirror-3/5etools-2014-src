@@ -1622,6 +1622,10 @@
 			"name": "Amulet of Appearance",
 			"source": "CoA",
 			"page": 267,
+			"conditionImmune": [
+				"frightened",
+				"poisoned"
+			],
 			"rarity": "rare",
 			"reqAttune": true,
 			"wondrous": true,
@@ -1842,6 +1846,9 @@
 			"name": "Amulet of the Inferno",
 			"source": "CoA",
 			"page": 273,
+			"resist": [
+				"cold"
+			],
 			"rarity": "artifact",
 			"reqAttune": true,
 			"wondrous": true,
@@ -3603,6 +3610,9 @@
 			"name": "Banner of the Krig Rune",
 			"source": "SKT",
 			"page": 233,
+			"conditionImmune": [
+				"frightened"
+			],
 			"rarity": "rare",
 			"reqAttune": true,
 			"wondrous": true,
@@ -4741,6 +4751,10 @@
 			"source": "EGW",
 			"page": 152,
 			"type": "G",
+			"conditionImmune": [
+				"charmed",
+				"frightened"
+			],
 			"rarity": "none",
 			"value": 30000,
 			"entries": [
@@ -4781,6 +4795,10 @@
 			],
 			"baseItem": "greatsword|phb",
 			"type": "M",
+			"conditionImmune": [
+				"charmed",
+				"frightened"
+			],
 			"rarity": "legendary",
 			"reqAttune": "by a creature of non-lawful alignment",
 			"reqAttuneTags": [
@@ -5232,6 +5250,10 @@
 			"page": 310,
 			"type": "RD|DMG",
 			"scfType": "arcane",
+			"resist": [
+				"fire",
+				"lightning"
+			],
 			"rarity": "very rare",
 			"reqAttune": true,
 			"focus": [
@@ -5291,6 +5313,12 @@
 			"source": "EGW",
 			"page": 152,
 			"type": "G",
+			"vulnerable": [
+				"psychic"
+			],
+			"conditionImmune": [
+				"frightened"
+			],
 			"rarity": "none",
 			"value": 20000,
 			"entries": [
@@ -5981,6 +6009,10 @@
 					}
 				}
 			},
+			"conditionImmune": [
+				"charmed",
+				"frightened"
+			],
 			"hasFluffImages": true
 		},
 		{
@@ -6341,6 +6373,9 @@
 				"TftYP-ToH",
 				"TftYP-TSC",
 				"TftYP-WPM"
+			],
+			"conditionImmune": [
+				"petrified"
 			],
 			"rarity": "very rare",
 			"reqAttune": true,
@@ -7091,6 +7126,9 @@
 			"page": 267,
 			"baseItem": "trident|PHB",
 			"type": "M",
+			"vulnerable": [
+				"radiant"
+			],
 			"rarity": "rare",
 			"reqAttune": true,
 			"curse": true,
@@ -14061,6 +14099,9 @@
 			"source": "ERLW",
 			"page": 244,
 			"type": "OTH",
+			"conditionImmune": [
+				"frightened"
+			],
 			"rarity": "none",
 			"entries": [
 				"A psychoactive liquid that smells and tastes like your favorite beverage, essence of dreamlily is a Sarlonan opiate. First imported to help manage pain during the Last War, it's now the most commonly abused substance in Sharn. Though dreamlily isn't illegal if used for medicinal purposes, it's heavily taxed, and thus most dreamlily is smuggled in and sold on the black market. Dreamlily dens can be found across the lower wards. Consuming dreamlily causes disorienting euphoria and brings about remarkable resistance to pain. A creature under the effects of dreamlily is {@condition poisoned} for 1 hour. While {@condition poisoned} in this way, the creature is immune to fear, and the first time it drops to 0 hit points without being killed outright, it drops to 1 hit point instead. A dose of dreamlily costs around 1 gp, or up to ten times that if purchased through legal channels. There are many varieties of the drug, however, and the duration or the price might vary accordingly."
@@ -14948,6 +14989,21 @@
 			"source": "TCE",
 			"page": 127,
 			"type": "SCF",
+			"resist": [
+				"acid",
+				"bludgeoning",
+				"cold",
+				"fire",
+				"force",
+				"lightning",
+				"necrotic",
+				"piercing",
+				"poison",
+				"psychic",
+				"radiant",
+				"slashing",
+				"thunder"
+			],
 			"rarity": "rare",
 			"reqAttune": "by a sorcerer",
 			"reqAttuneTags": [
@@ -17894,6 +17950,10 @@
 			"name": "Gauntlets of Rage",
 			"source": "CoA",
 			"page": 268,
+			"conditionImmune": [
+				"charmed",
+				"frightened"
+			],
 			"rarity": "rare",
 			"reqAttune": "by a bard, sorcerer, warlock, or wizard",
 			"reqAttuneTags": [
@@ -18076,6 +18136,11 @@
 			"name": "Ghost Step Tattoo",
 			"source": "TCE",
 			"page": 128,
+			"resist": [
+				"bludgeoning",
+				"piercing",
+				"slashing"
+			],
 			"conditionImmune": [
 				"grappled",
 				"restrained"
@@ -18298,6 +18363,9 @@
 			"name": "Glowrune Pigment",
 			"source": "BGG",
 			"page": 112,
+			"conditionImmune": [
+				"prone"
+			],
 			"rarity": "rare",
 			"wondrous": true,
 			"entries": [
@@ -22276,6 +22344,13 @@
 			"page": 268,
 			"baseItem": "plate armor|PHB",
 			"type": "HA",
+			"vulnerable": [
+				"force",
+				"lightning",
+				"psychic",
+				"radiant",
+				"thunder"
+			],
 			"rarity": "very rare",
 			"reqAttune": true,
 			"curse": true,
@@ -26404,6 +26479,9 @@
 					"hasFluffImages": true
 				}
 			},
+			"resist": [
+				"poison"
+			],
 			"bonusWeapon": "+2",
 			"hasFluffImages": true
 		},
@@ -26413,10 +26491,6 @@
 			"page": 276,
 			"baseItem": "mace|PHB",
 			"type": "M",
-			"resist": [
-				"fire",
-				"poison"
-			],
 			"rarity": "artifact",
 			"reqAttune": true,
 			"sentient": true,
@@ -26510,6 +26584,10 @@
 					"hasFluffImages": true
 				}
 			},
+			"resist": [
+				"fire",
+				"poison"
+			],
 			"bonusWeapon": "+3",
 			"hasFluffImages": true
 		},
@@ -26538,6 +26616,21 @@
 			"source": "WDMM",
 			"page": 103,
 			"type": "OTH",
+			"immune": [
+				"acid",
+				"bludgeoning",
+				"cold",
+				"fire",
+				"force",
+				"lightning",
+				"necrotic",
+				"piercing",
+				"poison",
+				"psychic",
+				"radiant",
+				"slashing",
+				"thunder"
+			],
 			"rarity": "very rare",
 			"reqAttune": "by a humanoid",
 			"reqAttuneTags": [
@@ -27996,7 +28089,6 @@
 			"page": 14,
 			"resist": [
 				"bludgeoning",
-				"force",
 				"piercing",
 				"slashing"
 			],
@@ -29004,6 +29096,11 @@
 			"name": "Nimbus Coronet",
 			"source": "BGG",
 			"page": 114,
+			"resist": [
+				"bludgeoning",
+				"piercing",
+				"slashing"
+			],
 			"rarity": "very rare",
 			"reqAttune": true,
 			"wondrous": true,
@@ -29111,6 +29208,9 @@
 			"page": 224,
 			"baseItem": "plate armor|phb",
 			"type": "HA",
+			"resist": [
+				"poison"
+			],
 			"rarity": "legendary",
 			"weight": 65,
 			"ac": 18,
@@ -29767,8 +29867,7 @@
 			"baseItem": "greataxe|phb",
 			"type": "M",
 			"conditionImmune": [
-				"frightened",
-				"incapacitated"
+				"frightened"
 			],
 			"rarity": "legendary",
 			"reqAttune": "by a dwarf, fighter, or paladin of good alignment",
@@ -30570,6 +30669,9 @@
 				"JttRC",
 				"PaBTSO"
 			],
+			"conditionImmune": [
+				"disease"
+			],
 			"tier": "minor",
 			"rarity": "uncommon",
 			"wondrous": true,
@@ -30883,6 +30985,9 @@
 			"name": "Piwafwi of Fire Resistance",
 			"source": "OotA",
 			"page": 222,
+			"resist": [
+				"fire"
+			],
 			"rarity": "rare",
 			"reqAttune": true,
 			"wondrous": true,
@@ -31136,6 +31241,9 @@
 			"name": "Platinum Scarf",
 			"source": "FTD",
 			"page": 24,
+			"immune": [
+				"radiant"
+			],
 			"rarity": "legendary",
 			"reqAttune": true,
 			"wondrous": true,
@@ -37882,6 +37990,10 @@
 			"page": 275,
 			"baseItem": "whip|PHB",
 			"type": "M",
+			"resist": [
+				"necrotic",
+				"radiant"
+			],
 			"rarity": "artifact",
 			"reqAttune": true,
 			"weight": 3,
@@ -39103,6 +39215,9 @@
 			"source": "BGDIA",
 			"page": 225,
 			"type": "S",
+			"resist": [
+				"fire"
+			],
 			"rarity": "legendary",
 			"reqAttune": true,
 			"sentient": true,
@@ -43679,6 +43794,10 @@
 			"name": "Stormgirdle (Dormant)",
 			"source": "EGW",
 			"page": 273,
+			"immune": [
+				"lightning",
+				"thunder"
+			],
 			"resist": [
 				"lightning",
 				"thunder"
@@ -45002,6 +45121,13 @@
 			"name": "Teeth of Dahlver-Nar",
 			"source": "TCE",
 			"page": 135,
+			"immune": [
+				"fire",
+				"lightning"
+			],
+			"vulnerable": [
+				"thunder"
+			],
 			"rarity": "artifact",
 			"reqAttune": true,
 			"wondrous": true,
@@ -45502,6 +45628,21 @@
 			"name": "The Infernal Machine of Lum the Mad",
 			"source": "IMR",
 			"page": 96,
+			"immune": [
+				"poison"
+			],
+			"resist": [
+				"fire",
+				"necrotic"
+			],
+			"vulnerable": [
+				"radiant"
+			],
+			"conditionImmune": [
+				"charmed",
+				"frightened",
+				"poisoned"
+			],
 			"rarity": "artifact",
 			"reqAttune": true,
 			"wondrous": true,
@@ -51298,6 +51439,15 @@
 			"page": 27,
 			"baseItem": "mace|phb",
 			"typeAlt": "M",
+			"vulnerable": [
+				"lightning"
+			],
+			"conditionImmune": [
+				"blinded",
+				"deafened",
+				"petrified",
+				"stunned"
+			],
 			"rarity": "legendary",
 			"reqAttune": "by a mister light or his handpicked successor",
 			"sentient": true,
@@ -51696,6 +51846,13 @@
 			"name": "Wyrmreaver Gauntlets",
 			"source": "BGG",
 			"page": 117,
+			"resist": [
+				"acid",
+				"cold",
+				"fire",
+				"lightning",
+				"poison"
+			],
 			"rarity": "very rare",
 			"reqAttune": true,
 			"wondrous": true,

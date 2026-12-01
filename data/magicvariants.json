@@ -2483,6 +2483,9 @@
 				"namePrefix": "Mind Carapace ",
 				"source": "VGM",
 				"page": 81,
+				"conditionImmune": [
+					"frightened"
+				],
 				"rarity": "uncommon",
 				"reqAttune": "by a specific individual",
 				"entries": [

@@ -410,13 +410,11 @@ class BestiaryPage extends ListPageMultiSource {
 
 	set encounterBuilder (val) { this._encounterBuilder = val; }
 
-	getListItem (mon, mI) {
-		const hash = UrlUtil.autoEncodeHash(mon);
+	getListItem (mon, mI, isExcluded, hash) {
 		if (this._seenHashes.has(hash)) return null;
 		this._seenHashes.add(hash);
 
 		Renderer.monster.updateParsed(mon);
-		const isExcluded = ExcludeUtil.isExcluded(hash, "monster", mon.source);
 
 		this._pageFilter.mutateAndAddToFilters(mon, isExcluded);
 
@@ -424,7 +422,7 @@ class BestiaryPage extends ListPageMultiSource {
 		const type = _BestiaryUtil.getListDisplayType(mon);
 		const cr = mon._pCr;
 
-		const eleLi = veE({
+		const fnGetEle = () => veE({
 			tag: "div",
 			clazz: `ve-lst__row ve-flex-col ${isExcluded ? "ve-lst__row--blocklisted" : ""}`,
 			click: (evt) => this._handleBestiaryLiClick(evt, listItem),
@@ -453,7 +451,7 @@ class BestiaryPage extends ListPageMultiSource {
 
 		const listItem = new ListItem({
 			id: mI,
-			ele: eleLi,
+			fnGetEle,
 			name: mon.name,
 			values: {
 				source,
@@ -469,11 +467,6 @@ class BestiaryPage extends ListPageMultiSource {
 		});
 
 		return listItem;
-	}
-
-	handleFilterChange () {
-		super.handleFilterChange();
-		this._encounterBuilder.resetCache(this._getEncounterBuilderCreatures());
 	}
 
 	async _pDoLoadHash ({id, lockToken}) {
