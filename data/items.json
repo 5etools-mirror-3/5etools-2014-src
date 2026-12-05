@@ -20698,7 +20698,11 @@
 			"reqAttuneTags": [
 				{
 					"alignment": [
-						"G"
+						"L",
+						"NX",
+						"C",
+						"NY",
+						"E"
 					]
 				}
 			],
