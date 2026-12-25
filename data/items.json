@@ -22125,7 +22125,6 @@
 			],
 			"wondrous": true,
 			"weight": 80,
-			"charges": 3,
 			"entries": [
 				"{@creature Iggwilv the Witch Queen|WBtW|Iggwilv} crafted this wondrous cauldron with the help of her adoptive mother, the archfey Baba Yaga. The cauldron has two forms. Only Iggwilv or Baba Yaga can change the cauldron from one form to another (by using an action to touch it), which either can do without being attuned to the item. In its first form, the cauldron is made of solid gold and embossed on the outside with images of bare-branched trees, falling leaves, and broomsticks. In its second form, the cauldron is made of iron and embossed on the outside with images of bats, toads, cats, lizards, and snakes\u2014eight of each animal. In either form, the cauldron is roughly 3 feet in diameter and has a 2-foot-wide mouth, a round lid with a molded handle at the top, and eight clawed feet for stability. The cauldron weighs 80 pounds when empty, and it can hold up to 100 gallons of liquid.",
 				{
@@ -28955,7 +28954,7 @@
 			"rarity": "rare",
 			"reqAttune": true,
 			"bonusAc": "+1",
-			"bonusSavingThrow": "+4",
+			"bonusSavingThrow": "+1",
 			"entries": [
 				"You gain a +1 bonus to AC and saving throws while wearing this ring.",
 				"The ring is made from a single piece of mystical green glass that's stronger than steel. It has the added property of making the wearer less likely to drop or lose anything held in the hand the ring is on. The wearer receives a +4 bonus to saving throws or checks made to avoid dropping or being disarmed of any item held in that hand."
@@ -34947,9 +34946,6 @@
 			"page": 190,
 			"srd": true,
 			"type": "RG|DMG",
-			"immune": [
-				"fire"
-			],
 			"resist": [
 				"fire"
 			],
@@ -43798,10 +43794,6 @@
 			"name": "Stormgirdle (Dormant)",
 			"source": "EGW",
 			"page": 273,
-			"immune": [
-				"lightning",
-				"thunder"
-			],
 			"resist": [
 				"lightning",
 				"thunder"

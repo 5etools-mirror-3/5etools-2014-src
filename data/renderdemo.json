@@ -1423,7 +1423,7 @@
 					},
 					{
 						"type": "statblock",
-						"prop": "subclassFluff",
+						"tag": "subclassFluff",
 						"name": "Forge Domain",
 						"shortName": "Forge",
 						"className": "Cleric",

@@ -2,7 +2,7 @@
 
 // in deployment, `IS_DEPLOYED = "<version number>";` should be set below.
 globalThis.IS_DEPLOYED = undefined;
-globalThis.VERSION_NUMBER = /* 5ETOOLS_VERSION__OPEN */"1.221.11"/* 5ETOOLS_VERSION__CLOSE */;
+globalThis.VERSION_NUMBER = /* 5ETOOLS_VERSION__OPEN */"1.221.12"/* 5ETOOLS_VERSION__CLOSE */;
 globalThis.DEPLOYED_IMG_ROOT = undefined;
 // for the roll20 script to set
 globalThis.IS_VTT = false;
@@ -670,16 +670,6 @@ globalThis.SourceUtil = class {
 		{group: "other", displayName: "Miscellaneous"},
 	];
 
-	static _subclassReprintLookup = {};
-	static async pInitSubclassReprintLookup () {
-		SourceUtil._subclassReprintLookup = await DataUtil.loadJSON(`${Renderer.get().baseUrl}data/generated/gendata-subclass-lookup.json`);
-	}
-
-	static isSubclassReprinted (className, classSource, subclassShortName, subclassSource) {
-		const fromLookup = MiscUtil.get(SourceUtil._subclassReprintLookup, classSource, className, subclassSource, subclassShortName);
-		return fromLookup ? fromLookup.isReprinted : false;
-	}
-
 	static isKnownSource (source) {
 		return SourceUtil.isSiteSource(source)
 			|| (typeof PrereleaseUtil !== "undefined" && PrereleaseUtil.hasSourceJson(source))
@@ -1096,6 +1086,7 @@ globalThis.JqueryUtil = class {
 
 	static _WRP_TOAST = null;
 	static _ACTIVE_TOAST = [];
+	static _TOAST_TYPES = new Set(["success", "info", "warning", "danger"]);
 	/**
 	 * @param {{content: string|HTMLElementExtended, type?: string, autoHideTime?: boolean} | string} options The options for the toast.
 	 * @param {(string|HTMLElementExtended)} options.content Toast contents.
@@ -1122,6 +1113,7 @@ globalThis.JqueryUtil = class {
 			};
 		}
 		options.type = options.type || "info";
+		if (!JqueryUtil._TOAST_TYPES.has(options.type)) throw new Error(`Unknown toast type "${options.type}"! This is a bug!`);
 
 		options.isAutoHide = options.isAutoHide ?? true;
 		options.autoHideTime = options.autoHideTime ?? 5000;
@@ -1227,6 +1219,7 @@ class ElementUtil {
 	 * @property {function(): Array<HTMLElementExtended>} prevAll
 	 * @property {function(string=): ?HTMLElementExtended} next
 	 * @property {function(): Array<HTMLElementExtended>} nextAll
+	 * @property {function((function(Text): boolean)=): Array<Text>} getTextNodes
 	 *
 	 * @property {function(HTMLElement|string): HTMLElementExtended} appends
 	 * @property {function(HTMLElement): HTMLElementExtended} appendsMove
@@ -1434,6 +1427,22 @@ class ElementUtil {
 			while (tmp.nextElementSibling) {
 				out.push(veE({ele: tmp.nextElementSibling}));
 				tmp = tmp.nextElementSibling;
+			}
+			return out;
+		}
+
+		/**
+		 * @this {HTMLElementExtended}
+		 * @param {function(Text): boolean} [fnFilter]
+		 * @return {Array<Text>}
+		 */
+		static _getTextNodes (fnFilter) {
+			const out = [];
+			// Avoid modify-while-iterating
+			const walker = this.ownerDocument.createTreeWalker(this, NodeFilter.SHOW_TEXT);
+			while (walker.nextNode()) {
+				if (fnFilter && !fnFilter(walker.currentNode)) continue;
+				out.push(walker.currentNode);
 			}
 			return out;
 		}
@@ -5498,6 +5507,8 @@ globalThis.DataUtil = class {
 		}
 	}
 
+	static _PRERELEASE_BREW_SOURCES_MISSING = new Set();
+
 	static async _pLoadByMeta_pGetPrereleaseBrew (source) {
 		const fromPrerelease = await DataUtil.pLoadPrereleaseBySource(source);
 		if (fromPrerelease) return fromPrerelease;
@@ -5505,7 +5516,12 @@ globalThis.DataUtil = class {
 		const fromBrew = await DataUtil.pLoadBrewBySource(source);
 		if (fromBrew) return fromBrew;
 
-		throw new Error(`Could not find prerelease/brew URL for source "${source}"`);
+		const msg = `Could not find prerelease/brew URL for source "${source}"! You may need to add it manually.`;
+		if (!DataUtil._PRERELEASE_BREW_SOURCES_MISSING.has(source)) {
+			DataUtil._PRERELEASE_BREW_SOURCES_MISSING.add(source);
+			JqueryUtil.doToast({type: "danger", content: msg});
+		}
+		throw new Error(msg);
 	}
 
 	/* -------------------------------------------- */
@@ -6875,7 +6891,12 @@ globalThis.DataUtil = class {
 		// endregion
 
 		static async _pInitPreData_ () {
-			this._SPELL_SOURCE_LOOKUP = await DataUtil.loadRawJSON(`${Renderer.get().baseUrl}data/generated/gendata-spell-source-lookup.json`);
+			const [spellSourceLookup] = await Promise.all([
+				DataUtil.loadRawJSON(`${Renderer.get().baseUrl}data/generated/gendata-spell-source-lookup.json`),
+				DataUtil.class.pGetClassLookup(),
+				DataUtil.class.pGetSubclassLookup(),
+			]);
+			this._SPELL_SOURCE_LOOKUP = spellSourceLookup;
 		}
 
 		static _mutEntity (sp, {sourcesLookup = null} = {}) {
@@ -7675,17 +7696,38 @@ globalThis.DataUtil = class {
 			return out.toLowerCase();
 		}
 
+		// region Class lookup
+		static _CACHE_CLASS_LOOKUP_PROMISE = null;
+		static _CACHE_CLASS_LOOKUP = null;
+		static async pGetClassLookup () {
+			await (
+				this._CACHE_CLASS_LOOKUP_PROMISE ||= (async () => (
+					this._CACHE_CLASS_LOOKUP = MiscUtil.copyFast(await DataUtil.loadJSON(`${Renderer.get().baseUrl}data/generated/gendata-class-lookup.json`))
+				))()
+			);
+			return this._CACHE_CLASS_LOOKUP;
+		}
+
+		static getClassMetadata ({name, source}) {
+			return this._CACHE_CLASS_LOOKUP?.[Parser.getTagSource("class", source).toLowerCase()]?.[name.toLowerCase()];
+		}
+		// endregion
+
 		// region Subclass lookup
 		static _CACHE_SUBCLASS_LOOKUP_PROMISE = null;
 		static _CACHE_SUBCLASS_LOOKUP = null;
+		/** Returns metadata indexed by lowercase class source/name and subclass source/short name. */
 		static async pGetSubclassLookup () {
-			DataUtil.class._CACHE_SUBCLASS_LOOKUP_PROMISE = DataUtil.class._CACHE_SUBCLASS_LOOKUP_PROMISE || (async () => {
-				const subclassLookup = {};
-				Object.assign(subclassLookup, await DataUtil.loadJSON(`${Renderer.get().baseUrl}data/generated/gendata-subclass-lookup.json`));
-				DataUtil.class._CACHE_SUBCLASS_LOOKUP = subclassLookup;
-			})();
-			await DataUtil.class._CACHE_SUBCLASS_LOOKUP_PROMISE;
-			return DataUtil.class._CACHE_SUBCLASS_LOOKUP;
+			await (
+				this._CACHE_SUBCLASS_LOOKUP_PROMISE ||= (async () => (
+					this._CACHE_SUBCLASS_LOOKUP = MiscUtil.copyFast(await DataUtil.loadJSON(`${Renderer.get().baseUrl}data/generated/gendata-subclass-lookup.json`))
+				))()
+			);
+			return this._CACHE_SUBCLASS_LOOKUP;
+		}
+
+		static getSubclassMetadata ({className, classSource, shortName, source}) {
+			return this._CACHE_SUBCLASS_LOOKUP?.[Parser.getTagSource("class", classSource).toLowerCase()]?.[className?.toLowerCase()]?.[Parser.getTagSource("subclass", source).toLowerCase()]?.[shortName?.toLowerCase()];
 		}
 		// endregion
 	};

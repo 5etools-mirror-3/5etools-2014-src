@@ -3655,7 +3655,7 @@
 			"abbreviation": "A",
 			"source": "PHB",
 			"page": 146,
-			"template": "{{prop_name_lower}} ({{item.range}}\u00A0ft.)",
+			"template": "{{prop_name_lower}} ({{range_with_unit}})",
 			"entries": [
 				{
 					"type": "entries",
@@ -3671,7 +3671,7 @@
 			"abbreviation": "AF",
 			"source": "DMG",
 			"page": 267,
-			"template": "{{prop_name_lower}} ({{item.range}}\u00A0ft.)",
+			"template": "{{prop_name_lower}} ({{range_with_unit}})",
 			"entries": [
 				{
 					"type": "entries",
@@ -3799,7 +3799,7 @@
 			"abbreviation": "T",
 			"source": "PHB",
 			"page": 147,
-			"template": "{{prop_name_lower}} ({{item.range}}\u00A0ft.)",
+			"template": "{{prop_name_lower}} ({{range_with_unit}})",
 			"entries": [
 				{
 					"type": "entries",
